@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Life Planner</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="head-left">
+      <h1 id="greeting">Planner</h1>
+      <div class="sub" id="todayLabel"></div>
+    </div>
+    <div class="head-mid">
+      <button class="ghost" id="prevWeek" title="Previous week">‹</button>
+      <button class="ghost" id="jumpToday">Today</button>
+      <button class="ghost" id="nextWeek" title="Next week">›</button>
+      <span class="week-label" id="weekLabel"></span>
+    </div>
+    <div class="head-right">
+      <div class="streak" id="streak" title="Days in a row with 80%+ follow-through">🔥 0</div>
+      <div class="level-wrap" title="XP: finish blocks to level up">
+        <div class="level-badge" id="levelBadge">Lv 1</div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+      <button class="primary" id="openDump">🧠 Brain-dump</button>
+    </div>
+  </header>
+
+  <section class="mood-row" id="moodRow">
+    <span class="mood-q">How are you feeling today?</span>
+    <div class="mood-btns" id="moodBtns"></div>
+    <span class="mood-note" id="moodDone" hidden></span>
+  </section>
+
+  <main>
+    <div class="grid-wrap" id="gridWrap">
+      <div class="grid" id="grid"></div>
+    </div>
+  </main>
+
+  <section class="stats" id="stats"></section>
+
+  <!-- block editor modal -->
+  <div class="overlay" id="blockOverlay" hidden>
+    <div class="modal">
+      <h2 id="blockModalTitle">New block</h2>
+      <form id="blockForm">
+        <label>What
+          <input id="bTitle" maxlength="120" placeholder="e.g. COMP3231 ASST1 deep work" required />
+        </label>
+        <div class="row2">
+          <label>Date <input id="bDate" type="date" required /></label>
+          <label>Category
+            <select id="bCategory">
+              <option value="deep-work">Deep work</option>
+              <option value="learning">Learning</option>
+              <option value="health">Health</option>
+              <option value="admin">Admin</option>
+              <option value="social">Social</option>
+              <option value="rest">Rest</option>
+            </select>
+          </label>
+        </div>
+        <div class="row2">
+          <label>Start <input id="bStart" type="time" step="900" required /></label>
+          <label>End <input id="bEnd" type="time" step="900" required /></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="danger" id="bDelete" hidden>Delete</button>
+          <span class="spacer"></span>
+          <button type="button" class="ghost" id="bCancel">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+      <div class="resolve-actions" id="resolveActions" hidden>
+        <span>Did you do it?</span>
+        <button class="done-btn" id="bDone">✓ Done</button>
+        <button class="skip-btn" id="bSkip">✗ Skipped</button>
+        <button class="ghost" id="bReplan">↺ Back to planned</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- brain-dump modal -->
+  <div class="overlay" id="dumpOverlay" hidden>
+    <div class="modal wide">
+      <h2>🧠 Brain-dump → ideal week</h2>
+      <p class="hint">Dump everything on your plate — commitments, goals, gym, deadlines, how you want the week to feel. Claude turns it into a week of time blocks you can review before anything is added.</p>
+      <textarea id="dumpText" rows="8" maxlength="8000" placeholder="e.g. Uni: COMP3231 assignment due in 2 weeks, need ~8h. Gym 3x. Job hunt: 2 applications + interview prep Thursday 3pm. Want mornings for deep work, evenings free twice..."></textarea>
+      <div class="modal-actions">
+        <span class="plan-status" id="planStatus"></span>
+        <span class="spacer"></span>
+        <button type="button" class="ghost" id="dumpCancel">Cancel</button>
+        <button type="button" class="primary" id="dumpGo">Build my week</button>
+      </div>
+      <div id="planPreview" hidden>
+        <h3>Proposed week</h3>
+        <p class="hint" id="planSummary"></p>
+        <ul class="misaligned" id="planFlags"></ul>
+        <div class="preview-list" id="planBlocks"></div>
+        <div class="modal-actions">
+          <span class="spacer"></span>
+          <button type="button" class="ghost" id="planDiscard">Discard</button>
+          <button type="button" class="primary" id="planApply">Add to my week</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+  <div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
